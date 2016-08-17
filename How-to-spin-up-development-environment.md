@@ -1,4 +1,5 @@
 Prerequisites:
+
 1. Docker has to be installed on your computer [guide here](https://docs.docker.com/engine/installation/)
 2. Docker-compose has to be installed [guide here](https://docs.docker.com/compose/install/)
 
