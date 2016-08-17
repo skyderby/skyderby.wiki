@@ -1,11 +1,14 @@
 Prerequisites:
-1. Docker has to be installed on your computer (guide)[https://docs.docker.com/engine/installation/]
-2. Docker-compose has to be installed (guide)[https://docs.docker.com/compose/install/]
+1. Docker has to be installed on your computer [guide here](https://docs.docker.com/engine/installation/)
+2. Docker-compose has to be installed [guide here](https://docs.docker.com/compose/install/)
 
 Installation:
 1. Pull repository
-2. From repository folder run `docker-compose up`. It will download required images and build app image. When it finish press `Ctrl+C` to stop.
-3. Create `config/database.yml` and put following lines:
+2. Create volumes by running:
+* `docker volume create --name data_pg`
+* `docker volume create --name data_redis`
+3. From repository folder run `docker-compose up`. It will download required images and build app image. When it finish press `Ctrl+C` to stop.
+4. Create `config/database.yml` and put following lines:
 `development: &default`
   `adapter: postgresql`
   `database: <%= ENV['DB_NAME'] %>`
@@ -17,10 +20,10 @@ Installation:
 `test: &test`
   `<<: *default`
   `database: <%= ENV['DB_TEST_NAME'] %>`
-4. Create database by running:
+5. Create database by running:
 * `docker-compose up -d db`
 * `docker-compose run -rm app rake db:schema:load`
-5. Create admin user:
+6. Create admin user:
 * `docker-compose run -rm app rails c`
 * `Role.create(:admin)`
 * `u = User.create(email: 'www@example.com`, password: 'example')`
